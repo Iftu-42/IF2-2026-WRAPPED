@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My 2026 · glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Outfit,sans-serif}main{max-width:1000px;margin:auto;padding:20px}
+h1{font-family:Outfit,serif;font-size:clamp(34px,8vw,68px);line-height:1;margin:24px 0 8px}
+.row{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--ink);padding:28px 0}
+label{display:block;margin-bottom:12px}input,textarea{display:block;width:100%;box-sizing:border-box;border:1px solid var(--muted);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:11px;margin-top:4px}
+canvas{width:100%;display:block;margin-bottom:10px;box-shadow:0 12px 32px #0004}button{min-height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--a);color:var(--on);font:700 16px Outfit,sans-serif;cursor:pointer;margin:0 8px 8px 0}@media (prefers-reduced-motion:no-preference){h1{animation:up .7s both}.row,nav a{animation:up .6s both}
+.row{animation:none}.row.seen{animation:up .7s both}nav a:nth-child(2){animation-delay:.08s}nav a:nth-child(3){animation-delay:.16s}nav a:nth-child(4){animation-delay:.24s}nav a:nth-child(5){animation-delay:.32s}
+button,nav a,canvas{transition:transform .2s}button:hover,nav a:hover{transform:translateY(-3px)}canvas:hover{transform:scale(1.02)}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}.timer{max-width:360px;background:var(--card);border:1px solid var(--muted);border-radius:16px;padding:16px 18px;margin:8px 0 16px}.timer div{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.timer output{background:var(--a);color:var(--on);border-radius:99px;min-width:56px;text-align:center;padding:4px 10px;font-size:22px}.timer small{color:var(--muted)}
+.timer input{-webkit-appearance:none;appearance:none;height:8px;padding:0;margin:20px 0 14px;border:0;border-radius:9px;background:linear-gradient(to right,var(--a) var(--p,44%),#8884 var(--p,44%))}
+.timer input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--a);border:4px solid var(--card);box-shadow:0 2px 8px #0006;cursor:pointer}
+.timer input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--a);border:4px solid var(--card);cursor:pointer}.timer input{outline:none}.timer input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:2px}.timer input:focus-visible::-moz-range-thumb{outline:3px solid var(--ink)}.back{color:var(--ink);font-weight:700;margin-left:8px}.trans{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}.trans legend{font-weight:700;margin-bottom:8px}.trans label{margin:0;position:relative}.trans input{position:absolute;opacity:0}.trans span{display:block;padding:10px 18px;border:2px solid var(--a);border-radius:99px;cursor:pointer;font-weight:700}.trans input:checked+span{background:var(--a);color:var(--on)}.trans input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}</style></head>
+<body><main><button id="mode"></button><a class="back" href="index.html">All styles</a><h1>Your 2026, your story</h1><p>Type, add photos, save. Your photos stay on your device.</p><div class="timer"><div><span>Seconds per slide</span><output id="secv">5s</output></div><input id="sec" type="range" min="1" max="10" value="5" aria-label="Seconds per slide"><small id="total">Full slideshow: about 52 seconds</small></div><fieldset class="trans"><legend>Transition</legend><label><input type="radio" name="tr" value="Mix" checked><span>Mix</span></label><label><input type="radio" name="tr" value="Slide"><span>Slide</span></label><label><input type="radio" name="tr" value="Fade"><span>Fade</span></label><label><input type="radio" name="tr" value="Zoom"><span>Zoom</span></label><label><input type="radio" name="tr" value="Wipe"><span>Wipe</span></label><label><input type="radio" name="tr" value="Flip"><span>Flip</span></label></fieldset><button id="share">Share to Telegram</button><button id="gif">Save slideshow GIF</button><button id="all">Save all 10 slides</button><div id="app"></div><footer style="text-align:center;padding:32px 0;border-top:1px solid currentColor"><style>.ic{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;margin:0 6px}.ic svg{width:24px;height:24px;fill:#fff}.timer input{outline:none}.timer input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:2px}.timer input:focus-visible::-moz-range-thumb{outline:3px solid var(--ink)}.back{color:var(--ink);font-weight:700;margin-left:8px}</style><p>Crafted by IF2-CH</p><a class="ic" style="background:#0A66C2" href="https://www.linkedin.com/in/iftu-chala-14b013318" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4z"/></svg></a><a class="ic" style="background:#229ED9" href="https://t.me/IF2PARLOR" target="_blank" rel="noopener" aria-label="Telegram channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.25 1.1-.9 1.36-1.83.85l-5.03-3.7-2.43 2.33c-.27.27-.5.5-1.01.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.63-.2L5.83 13.29.87 11.74c-1.08-.34-1.1-1.08.22-1.6L20.5 2.66c.9-.33 1.68.22 1.4 1.64z"/></svg></a></footer></main>
+<script>
+const MAKER='IF2-CH',STYLE='glass',HF="Outfit",BF="Outfit",HW=700;
+const PAL={light:{bg:'#E8E6FF',ink:'#17153A',muted:'#48456E',card:'#FFFFFF',a:'#5B3FD9',on:'#FFFFFF'},dark:{bg:'#0B0C2B',ink:'#FFFFFF',muted:'#C9C8EA',card:'#1B1C46',a:'#9C86FF',on:'#0B0C2B'}};
+let dark=matchMedia('(prefers-color-scheme: dark)').matches||STYLE=='future'||STYLE=='robot',c;
+const S=[['The cover',[['Your name','Your name'],['Short subtitle','A year of becoming.']],1],
+['My year in 3 words',[['3 words, one per line','Brave\nMessy\nGrowing'],['An explanation for each, one per line','I tried new things\nNot everything was neat\nI am not who I was']],0],
+['Biggest achievement',[['Something you are proud of','I finished what I started'],['Why it matters','It does not have to be huge.']],1],
+['Things I actually did',[['One per line, up to 6','Travelled somewhere\nLearned something\nStarted something\nMade a new friend\nOvercame a fear']],0],
+["A lesson I'll carry",[['What did 2026 teach you?','Start before you feel ready.']],1],
+['A moment worth keeping',[['Caption','An ordinary day that meant everything']],1],
+['My people',[['3 people, one per line','Mom\nMy best friend\nMy mentor'],['Thank them','You showed up when I needed you.']],0],
+['My 12 months',[['One word per month','Start\nHope\nRain\nFriends\nWork\nRest\nTrip\nSkill\nChange\nPride\nQuiet\nHome']],12],
+['2027 vision board',[['5 areas, one per line','Health\nCareer\nTravel\nEducation\nFaith']],5],
+['Thank you, 2026',[['Closing note','You were not easy, but you were mine.']],1]];
+const V=S.map(s=>s[1].map(f=>f[1])),I=S.map(()=>[]),C=[];
+let g,seed;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const path=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+const box=(x,y,w,h,f,r=0)=>{g.fillStyle=f;path(x,y,w,h,r);g.fill()};
+const line=(x,y,a,b,col,w=2)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()};
+const oval=(x,y,rx,ry,a,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()};
+const glow=(x,y,r,col)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,col.slice(0,7)+'00');box(x-r,y-r,r*2,r*2,q)};
+const font=(z,head)=>head?`${HW} ${z}px "${HF}"`:`600 ${z}px "${BF}"`;
+// wrapped text that shrinks until it fits
+function txt(s,x,y,z,o={}){const{w=940,n=1,col=c.ink,head=z>=44,al='left',lh=1.12}=o;let L;
+ for(;;){g.font=font(z,head);L=[''];String(s).split(/\s+/).forEach(k=>{const i=L.length-1,t=(L[i]+' '+k).trim();if(L[i]&&g.measureText(t).width>w)L.push(k);else L[i]=t});
+  if(z<16||(L.length<=n&&L.every(l=>g.measureText(l).width<=w)))break;z-=2}
+ g.fillStyle=col;g.textAlign=al;g.textBaseline='top';L.forEach((l,i)=>g.fillText(l,x,y+i*z*lh));g.textAlign='left'}
+function flower(x,y,r,h,rot=0){[[1,8,62],[.76,7,70],[.52,6,78]].forEach(([s,n,l],k)=>{for(let i=0;i<n;i++){const a=rot+k*.4+i*6.283/n;g.save();g.translate(x,y);g.rotate(a);const R=r*s,q=g.createLinearGradient(0,0,R,0);q.addColorStop(0,`hsl(${h} 60% ${l-22}%)`);q.addColorStop(1,`hsl(${h} 75% ${l+12}%)`);g.fillStyle=q;g.shadowColor='#0003';g.shadowBlur=8;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(R*.3,-R*.55,R*1.05,-R*.45,R,0);g.bezierCurveTo(R*1.05,R*.45,R*.3,R*.55,0,0);g.fill();g.restore()}});
+ for(let i=0;i<28;i++){const a=rnd()*7,d=rnd()*r*.2;oval(x+Math.cos(a)*d,y+Math.sin(a)*d,r*.028,r*.028,0,i%2?'#F6C445':'#A8641E')}}
+function leaf(x,y,l,a){g.save();g.translate(x,y);g.rotate(a);const q=g.createLinearGradient(0,-l*.3,0,l*.3);q.addColorStop(0,'#8FAE72');q.addColorStop(1,'#3F6241');g.fillStyle=q;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(l*.5,-l*.42,l,0);g.quadraticCurveTo(l*.5,l*.42,0,0);g.fill();line(0,0,l*.85,0,'#DCE8C855',2);g.restore()}
+function bouquet(x,y,s,h){for(let i=0;i<11;i++)leaf(x,y,s*(1.3+rnd()*.7),i*.57+rnd()*.4);flower(x,y,s,h,rnd());flower(x+s*.95*(x<540?1:-1),y-s*.25*(y<675?-1:1),s*.55,h+25,rnd());flower(x+s*.15*(x<540?1:-1),y+s*(y<675?.95:-.95),s*.45,35,rnd());
+ for(let i=0;i<40;i++)oval(x+(rnd()-.5)*s*4,y+(rnd()-.5)*s*3,5,5,0,'#FFF4E6cc')}
+function blossom(x,y,r,a){for(let i=0;i<5;i++){g.save();g.translate(x,y);g.rotate(a+i*1.2566);g.fillStyle=i%2?'#F7A8C0':'#FBC3D3';g.beginPath();g.moveTo(0,0);g.bezierCurveTo(r*.3,-r*.7,r*1.1,-r*.55,r*.9,-r*.12);g.lineTo(r*.75,0);g.lineTo(r*.9,r*.12);g.bezierCurveTo(r*1.1,r*.55,r*.3,r*.7,0,0);g.fill();g.restore()}
+ for(let i=0;i<5;i++){const t=a+i*1.2566+.6,X=x+Math.cos(t)*r*.35,Y=y+Math.sin(t)*r*.35;line(x,y,X,Y,'#B8336A',2);oval(X,Y,3,3,0,'#B8336A')}}
+function branch(x,y,dx,dy){g.lineCap='round';for(let i=0;i<6;i++){const X=x+dx*i,Y=y+dy*i+Math.sin(i*1.7)*22;line(X,Y,x+dx*(i+1),y+dy*(i+1)+Math.sin((i+1)*1.7)*22,'#5A3A36',18-i*2.5);for(let k=0;k<2;k++)blossom(X+(rnd()-.5)*90,Y+(rnd()-.5)*90,22+rnd()*24,rnd()*7)}}
+let blur;
+function background(n){const d=dark;box(0,0,1080,1350,c.bg);
+ if(STYLE=='future'){for(let i=0;i<=1080;i+=62){line(i,0,i,1350,c.ink+'0D',1)}for(let i=0;i<=1350;i+=62)line(0,i,1080,i,c.ink+'0D',1)}
+ if(STYLE=='swiss'){for(let i=70;i<=1010;i+=188)line(i,0,i,1350,c.ink+'18',1);box(0,0,1080,400,c.a);oval(930,215,95,95,0,c.bg);txt(String(n+1).padStart(2,'0'),930,180,64,{al:'center',col:c.ink})}
+ if(STYLE=='floral'){glow(920,220,520,d?'#6b2d4f88':'#f9c9bd99');glow(120,1150,520,d?'#2f4a3a99':'#d5e6c899');g.strokeStyle=c.a+'99';g.lineWidth=2;g.strokeRect(36,36,1008,1278);const h=[345,8,285,330][n%4];
+  if(n%2){bouquet(975,165,135,h);bouquet(45,1315,105,h+20)}else{bouquet(105,165,110,h+20);bouquet(1010,1285,135,h)}}
+ if(STYLE=='sakura'){const q=g.createLinearGradient(0,0,0,1350);q.addColorStop(0,c.bg);q.addColorStop(1,d?'#3A1D38':'#FFD9E4');box(0,0,1080,1350,q);oval(870,260,190,190,0,d?'#F6DCE522':'#E8506E2E');
+  if(n%2)branch(-20,30,62,9);else branch(1100,35,-62,11);branch(1100,1335,-48,-5);for(let i=0;i<34;i++)oval(rnd()*1080,rnd()*1350,11,6,rnd()*7,'#F7A8C099')}
+ if(STYLE=='glass'){const q=g.createLinearGradient(0,0,1080,1350);(d?['#090B2A','#2A1452','#05364A']:['#BFD7FF','#F3C4F4','#FFD9B8']).forEach((k,i)=>q.addColorStop(i/2,k));box(0,0,1080,1350,q);
+  [[180,240,190,'#FF5FA2','#FFB36B'],[930,520,240,'#4FACFE','#00E0C6'],[160,1020,260,'#8E5BFF','#FF77D4'],[860,1210,150,'#FFD452','#FF7A59']].forEach(([x,y,r,a,b],i)=>{x+=(n%3-1)*40;const q=g.createLinearGradient(x-r,y-r,x+r,y+r);q.addColorStop(0,a);q.addColorStop(1,b);oval(x,y,r,r,0,q)});
+  blur=document.createElement('canvas');blur.width=36;blur.height=45;const s=blur.getContext('2d');s.imageSmoothingQuality='high';s.drawImage(g.canvas,0,0,36,45)}
+ if(STYLE=='robot'){for(let x=30;x<1080;x+=40)for(let y=30;y<1350;y+=40)oval(x,y,2,2,0,c.ink+'30');for(let i=0;i<9;i++){let x=i%2?1080:0,y=150+i*135,X=x+(i%2?-1:1)*(60+rnd()*120);line(x,y,X,y,c.a+'66',3);line(X,y,X+(i%2?-40:40),y+40,c.a+'66',3);oval(X+(i%2?-40:40),y+40,7,7,0,c.a)}
+  [[36,36,1,1],[1044,36,-1,1],[36,1314,1,-1],[1044,1314,-1,-1]].forEach(([x,y,a,b])=>{line(x,y,x+70*a,y,c.a,6);line(x,y,x,y+70*b,c.a,6)})}}
+function robot(x,y){line(x,y-62,x,y-90,c.a,6);oval(x,y-96,10,10,0,c.a);box(x-78,y-62,156,118,c.card,30);g.strokeStyle=c.a;g.lineWidth=6;path(x-78,y-62,156,118,30);g.stroke();
+ box(x-96,y-24,14,44,c.a,6);box(x+82,y-24,14,44,c.a,6);box(x-56,y-38,112,52,c.a,26);oval(x-24,y-12,11,11,0,c.on);oval(x+24,y-12,11,11,0,c.on);line(x-26,y+34,x+26,y+34,c.a,6)}
+function panel(x,y,w,h,fill){const r={future:0,swiss:0,floral:26,sakura:34,glass:42,robot:4}[STYLE];
+ if(STYLE=='glass'){g.save();g.shadowColor='#0004';g.shadowBlur=40;g.shadowOffsetY=18;box(x,y,w,h,'#ffffff10',r);g.shadowColor='transparent';path(x,y,w,h,r);g.clip();g.drawImage(blur,0,0,1080,1350);
+  const q=g.createLinearGradient(x,y,x+w,y+h);q.addColorStop(0,dark?'#ffffff38':'#ffffffb0');q.addColorStop(.5,dark?'#ffffff10':'#ffffff55');q.addColorStop(1,dark?'#ffffff22':'#ffffff80');box(x,y,w,h,q);
+  if(dark)box(x,y,w,h,'#0b0c2b4d');if(fill)box(x,y,w,h,c.a+'55');g.restore();path(x,y,w,h,r);const e=g.createLinearGradient(x,y,x+w,y+h);e.addColorStop(0,'#fffffff0');e.addColorStop(.5,'#ffffff30');e.addColorStop(1,'#ffffffaa');g.strokeStyle=e;g.lineWidth=3;g.stroke();return}
+ if(STYLE=='swiss'&&!fill){box(x,y,w,5,c.ink);return}
+ box(x,y,w,h,fill?c.a:c.card,r);if(STYLE=='robot'){g.strokeStyle=c.a;g.lineWidth=2;path(x,y,w,h,r);g.stroke();box(x,y,14,14,c.a)}}
+const on=fill=>fill&&STYLE!='glass'?c.on:c.ink;
+function title(a,b){const x=70;
+ if(STYLE=='swiss'){txt(a,x,130,80,{w:750,col:c.on});txt(b,x-4,225,150,{w:780,col:c.on});return}
+ if(STYLE=='floral'||STYLE=='sakura'){txt(a,540,150,70,{al:'center',w:760});txt(b,540,235,100,{al:'center',w:860,col:c.a});return}
+ if(STYLE=='glass')panel(50,120,980,260);
+ txt(a,x+(STYLE=='glass'?20:0),150,STYLE=='swiss'?92:104,{w:900});
+ if(STYLE=='future'){g.font=font(112,1);const w=Math.min(g.measureText(b).width+50,960);box(x-20,265,w,130,c.a);txt(b,x+5,273,112,{w:w-50,col:c.on})}
+ else txt(b,x+(STYLE=='glass'?20:0),260,100,{w:900,col:STYLE=='robot'?c.a:c.ink})}
+function photo(img,x,y,w,h){g.save();path(x,y,w,h,{future:0,swiss:0,floral:h<400?22:200,sakura:40,glass:36,robot:4}[STYLE]);g.save();g.clip();
+ if(img){const s=Math.max(w/img.width,h/img.height);g.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s)}
+ else{box(x,y,w,h,dark?'#ffffff1c':'#00000014');txt('add photo',x+w/2,y+h/2-14,26,{al:'center',col:c.muted,w})}
+ g.restore();path(x,y,w,h,{future:0,swiss:0,floral:h<400?22:200,sakura:40,glass:36,robot:4}[STYLE]);g.strokeStyle=STYLE=='glass'?'#ffffffcc':c.a;g.lineWidth=5;if(STYLE!='swiss')g.stroke();g.restore()}
+function draw(n){g=C[n].getContext('2d');c=PAL[dark?'dark':'light'];seed=n*97+11;const v=V[n],p=I[n],L=v[0].split('\n');background(n);
+ if(n==0){title("That's my",'2026.');photo(p[0],190,440,700,650);panel(70,1120,940,130);txt(v[1],540,1160,48,{al:'center',w:880,head:0})}
+ if(n==1){title('My year in','3 words');const e=v[1].split('\n');L.slice(0,3).forEach((s,i)=>{const y=440+i*255;panel(70,y,940,225,i==1);txt(s,110,y+35,92,{w:860,col:on(i==1)});txt(e[i]||'',110,y+150,34,{w:860,n:2,col:on(i==1)})})}
+ if(n==2){title('My biggest','win.');photo(p[0],70,440,940,500);panel(70,970,940,280);txt(v[0],110,1005,56,{w:860,n:3});txt(v[1],110,1190,30,{w:860,col:c.muted})}
+ if(n==3){title('Things I','did.');L.slice(0,6).forEach((s,i)=>{const y=440+i*132;panel(70,y,940,112);txt(s,110,y+36,40,{w:770});box(915,y+30,52,52,c.a,STYLE=='future'||STYLE=='swiss'?0:26);txt('✓',941,y+38,34,{al:'center',col:c.on})})}
+ if(n==4){title('Lesson I','carry.');panel(70,450,940,480,1);txt(v[0],120,510,84,{w:840,n:4,col:on(1)});photo(p[0],330,970,420,290)}
+ if(n==5){title('A moment','to keep.');panel(70,440,940,810);photo(p[0],100,470,880,610);txt(v[0],540,1120,44,{al:'center',w:840,n:2,head:0})}
+ if(n==6){title('My','people.');L.slice(0,3).forEach((s,i)=>{const y=440+i*190;panel(70,y,940,165);oval(160,y+82,50,50,0,c.a);txt(s.charAt(0),160,y+55,48,{al:'center',col:c.on});txt(s,250,y+55,58,{w:720})});panel(70,1030,940,220,1);txt(v[1],540,1085,44,{al:'center',w:860,n:3,col:on(1),head:0})}
+ if(n==7){title('My 12','months.');'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').forEach((m,i)=>{const x=70+i%3*318,y=430+(i/3|0)*208;panel(x,y,304,196);photo(p[i],x+12,y+12,280,128);txt(m,x+16,y+154,26,{col:c.muted});txt(L[i]||'',x+288,y+154,28,{al:'right',w:200})})}
+ if(n==8){title('2027','vision.');[[70,430,560,330],[650,430,360,330],[70,780,360,230],[450,780,560,230],[70,1030,940,230]].forEach(([x,y,w,h],i)=>{photo(p[i],x,y,w,h);if(L[i]){panel(x+14,y+h-72,Math.min(w-28,300),58,1);txt(L[i],x+32,y+h-59,30,{w:260,col:on(1)})}})}
+ if(n==9){title('Thank you,','2026.');photo(p[0],240,440,600,540);panel(70,1020,940,230);txt(v[0],540,1070,50,{al:'center',w:860,n:3})}
+ if(STYLE=='robot')robot(910,250);
+ const top=STYLE=='swiss'?c.on:c.ink;txt(V[0][0],70,55,30,{w:700,col:top});txt(`${n+1} / 10`,1010,55,28,{al:'right',col:STYLE=='swiss'?c.on:c.muted});
+ if(STYLE=='future'){box(70,101,250,36,c.a);box(84,113,12,12,c.on);txt('YEAR COMPLETE',108,109,19,{col:c.on,w:200});box(0,1262,1080,88,c.a);txt('My 2026 wrap \u2192',70,1288,34,{col:c.on,w:600});txt('crafted by '+MAKER,1010,1292,26,{al:'right',col:c.on,w:300});return}
+ g.font=font(24,0);box(440,1274,200,36,c.bg+'cc',18);txt('crafted by '+MAKER,540,1280,22,{al:'center',col:c.ink})}
+// draws slide b coming in over slide a, t from 0 to 1
+function move(x,a,b,t,kind){const W=540,H=675,put=(s,l=0,y=0,w=W,h=H)=>x.drawImage(s,l,y,w,h);put(a);x.save();
+ if(kind=='Slide'){put(a,-W*t);put(b,W*(1-t))}
+ if(kind=='Fade'){x.globalAlpha=t;put(b)}
+ if(kind=='Zoom'){x.globalAlpha=t;const k=.6+.4*t;put(b,W*(1-k)/2,H*(1-k)/2,W*k,H*k)}
+ if(kind=='Wipe'){x.beginPath();x.moveTo(0,0);x.lineTo(W*2*t,0);x.lineTo(W*2*t-W,H);x.lineTo(0,H);x.clip();put(b)}
+ if(kind=='Flip'){x.fillStyle='#000';x.fillRect(0,0,W,H);const s=t<.5?a:b,w=W*Math.max(.04,Math.abs(1-2*t));put(s,(W-w)/2,0,w,H)}
+ x.restore()}
+// share all 10 slides through the phone's share menu (Telegram, etc.)
+let shots,tries=0;document.addEventListener('input',()=>shots=null);document.addEventListener('change',()=>shots=null);document.getElementById('mode').addEventListener('click',()=>shots=null);
+document.getElementById('share').onclick=async e=>{const t=e.target,label='Share to Telegram';
+ try{if(!shots){t.textContent='Preparing...';shots=await Promise.all(C.map((k,i)=>new Promise(r=>k.toBlob(b=>r(new File([b],`my-2026-${String(i+1).padStart(2,'0')}.png`,{type:'image/png'}))))))}
+  if(!navigator.canShare||!navigator.canShare({files:shots})){t.textContent=label;alert('This browser cannot share pictures. Save the slides, then attach them in Telegram.');return}
+  await navigator.share({files:shots});t.textContent=label}
+ catch(err){t.textContent=err.name=='NotAllowedError'?'Ready. Tap again to share':label}};
+const all=()=>S.forEach((_,n)=>draw(n));
+function theme(){c=PAL[dark?'dark':'light'];for(const[k,v]of Object.entries(c))document.body.style.setProperty('--'+k,v);document.getElementById('mode').textContent=dark?'Light mode':'Dark mode'}
+const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+const save=n=>C[n].toBlob(b=>dl(b,`2026-${STYLE}-${n+1}.png`));
+S.forEach(([name,fields,photos],n)=>{const row=document.createElement('section'),form=document.createElement('div'),side=document.createElement('div');row.className='row';form.innerHTML=`<h2>${n+1}. ${name}</h2>`;
+ const add=(label,e)=>{const l=document.createElement('label');l.textContent=label;l.append(e);form.append(l)};
+ fields.forEach(([label,d],i)=>{const e=document.createElement(d.includes('\n')?'textarea':'input');e.value=d;if(d.includes('\n'))e.rows=d.split('\n').length;e.oninput=()=>{V[n][i]=e.value;n?draw(n):all()};add(label,e)});
+ for(let i=0;i<photos;i++){const e=document.createElement('input');e.type='file';e.accept='image/*';e.onchange=()=>{if(!e.files[0])return;const m=new Image();m.onload=()=>{I[n][i]=m;draw(n)};m.src=URL.createObjectURL(e.files[0])};add('Photo '+(i+1),e)}
+ C[n]=document.createElement('canvas');C[n].width=1080;C[n].height=1350;const b=document.createElement('button');b.textContent='Save slide '+(n+1);b.onclick=()=>save(n);side.append(C[n],b);row.append(form,side);document.getElementById('app').append(row)});
+document.getElementById('mode').onclick=()=>{dark=!dark;theme();all()};
+document.getElementById('all').onclick=()=>S.forEach((_,n)=>setTimeout(()=>save(n),n*500));
+document.getElementById('gif').onclick=async e=>{const t=e.target;t.disabled=true;t.textContent='Making your GIF...';
+ try{const{GIFEncoder,quantize,applyPalette}=await import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js');const gif=GIFEncoder(),k=document.createElement('canvas');k.width=540;k.height=675;const x=k.getContext('2d',{willReadFrequently:true});
+  const frame=async delay=>{const d=x.getImageData(0,0,540,675).data,pal=quantize(d,256);gif.writeFrame(applyPalette(d,pal),540,675,{palette:pal,delay});await new Promise(r=>setTimeout(r))};
+  for(let i=0;i<C.length;i++){if(i){const pick=document.querySelector('[name=tr]:checked').value,kind=pick=='Mix'?['Slide','Fade','Zoom','Wipe','Flip'][(i-1)%5]:pick;for(const t of[.2,.4,.6,.8]){move(x,C[i-1],C[i],t,kind);await frame(70)}}x.drawImage(C[i],0,0,540,675);await frame(+document.getElementById('sec').value*1000)}
+  gif.finish();dl(new Blob([gif.bytes()],{type:'image/gif'}),'my-2026.gif');t.textContent='Save slideshow GIF'}catch(err){t.textContent='GIF failed, tap to retry'}t.disabled=false};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}));document.querySelectorAll('.row').forEach(r=>io.observe(r));
+if(location.hash=='#dark')dark=true;if(location.hash=='#light')dark=false;
+document.getElementById('sec').oninput=e=>{const s=+e.target.value;e.target.style.setProperty('--p',(s-1)/9*100+'%');document.getElementById('secv').textContent=s+'s';document.getElementById('total').textContent=`Full slideshow: about ${Math.round(s*10+2)} seconds`};
+theme();all();Promise.all([document.fonts.load(font(60,1)),document.fonts.load(font(30,0))]).then(all);
+</script></body></html>
