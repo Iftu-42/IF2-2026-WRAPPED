@@ -131,4 +131,4 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 if(location.hash=='#dark')dark=true;if(location.hash=='#light')dark=false;
 document.getElementById('sec').oninput=e=>{const s=+e.target.value;e.target.style.setProperty('--p',(s-1)/9*100+'%');document.getElementById('secv').textContent=s+'s';document.getElementById('total').textContent=`Full slideshow: about ${Math.round(s*10+2)} seconds`};
 theme();all();Promise.all([document.fonts.load(font(60,1)),document.fonts.load(font(30,0))]).then(all);
-</script></body></html>
+</script><script src="drop.js"></script></body></html>
