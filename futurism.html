@@ -25,8 +25,8 @@ const S=[['The cover',[['Your name','Your name'],['Short subtitle','A year of be
 ['A moment worth keeping',[['Caption','An ordinary day that meant everything']],1],
 ['My people',[['3 people, one per line','Mom\nMy best friend\nMy mentor'],['Thank them','You showed up when I needed you.']],0],
 ['My 12 months',[['One word per month','Start\nHope\nRain\nFriends\nWork\nRest\nTrip\nSkill\nChange\nPride\nQuiet\nHome']],0],
-['2027 vision board',[['5 areas, one per line','Health\nCareer\nTravel\nEducation\nFaith']],5],
-['Thank you, 2026',[['Closing note','You were not easy, but you were mine.']],1]];
+['2027 vision board',[['5 titles, one per line','Health\nCareer\nTravel\nEducation\nFaith'],['A detail for each, one per line','Move my body and sleep well\nGrow into work I am proud of\nSee a place I have never been\nFinish one course that matters\nStay close to what keeps me grounded']],0],
+['Thank you, 2026',[['Title','You made me stronger.'],['Detail','You were not easy, but you were mine.']],0]];
 const V=S.map(s=>s[1].map(f=>f[1])),I=S.map(()=>[]),C=[];
 let g,seed;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const path=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
@@ -90,8 +90,8 @@ function draw(n){g=C[n].getContext('2d');c=PAL[dark?'dark':'light'];seed=n*97+11
  if(n==5){title('A moment','to keep.');panel(70,440,940,810);photo(p[0],100,470,880,610);txt(v[0],540,1120,44,{al:'center',w:840,n:2,head:0})}
  if(n==6){title('My','people.');L.slice(0,3).forEach((s,i)=>{const y=440+i*190;panel(70,y,940,165);oval(160,y+82,50,50,0,c.a);txt(s.charAt(0),160,y+55,48,{al:'center',col:c.on});txt(s,250,y+55,58,{w:720})});panel(70,1030,940,220,1);txt(v[1],540,1085,44,{al:'center',w:860,n:3,col:on(1),head:0})}
  if(n==7){title('My 12','months.');'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').forEach((m,i)=>{const x=70+i%3*318,y=430+(i/3|0)*208;panel(x,y,304,196);txt(m,x+152,y+38,28,{al:'center',col:c.muted});txt(L[i]||'',x+152,y+96,52,{al:'center',w:270,head:1})})}
- if(n==8){title('2027','vision.');[[70,430,560,330],[650,430,360,330],[70,780,360,230],[450,780,560,230],[70,1030,940,230]].forEach(([x,y,w,h],i)=>{photo(p[i],x,y,w,h);if(L[i]){panel(x+14,y+h-72,Math.min(w-28,300),58,1);txt(L[i],x+32,y+h-59,30,{w:260,col:on(1)})}})}
- if(n==9){title('Thank you,','2026.');photo(p[0],240,440,600,540);panel(70,1020,940,230);txt(v[0],540,1070,50,{al:'center',w:860,n:3})}
+ if(n==8){title('2027','vision.');const e=v[1].split('\n');L.slice(0,5).forEach((s,i)=>{const y=430+i*166;panel(70,y,940,150);txt(s,110,y+20,48,{w:860,head:1});txt(e[i]||'',110,y+88,28,{w:860,n:2,col:c.muted})})}
+ if(n==9){title('Thank you,','2026.');panel(70,450,940,320,1);txt(v[0],540,530,72,{al:'center',w:840,n:3,col:on(1)});panel(70,810,940,440);txt(v[1],540,880,44,{al:'center',w:840,n:6,head:0})}
  if(STYLE=='robot')robot(910,250);
  const top=STYLE=='swiss'?c.on:c.ink;txt(V[0][0],70,55,30,{w:700,col:top});txt(`${n+1} / 10`,1010,55,28,{al:'right',col:STYLE=='swiss'?c.on:c.muted});
  if(STYLE=='future'){box(70,101,250,36,c.a);box(84,113,12,12,c.on);txt('YEAR COMPLETE',108,109,19,{col:c.on,w:200});box(0,1262,1080,88,c.a);txt('My 2026 wrap \u2192',70,1288,34,{col:c.on,w:600});txt('crafted by '+MAKER,1010,1292,26,{al:'right',col:c.on,w:300});return}
@@ -215,7 +215,7 @@ document.addEventListener('paste', e => {
 const texts=[...document.querySelectorAll('#app textarea, #app input:not([type=file])')],files=[...document.querySelectorAll('#app input[type=file]')];
 const here=location.pathname.split('/').pop().replace('.html','');
 // the story is kept in this browser only, so every style can use it
-const open=new Promise((ok,no)=>{const r=indexedDB.open('if2',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const open=new Promise((ok,no)=>{const r=indexedDB.open('if2b',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const run=async(mode,f)=>{const db=await open;return new Promise((ok,no)=>{const t=db.transaction('s',mode),q=f(t.objectStore('s'));t.oncomplete=()=>ok(q.result);t.onerror=no})};
 const put=(k,v)=>run('readwrite',s=>v===undefined?s.delete(k):s.put(v,k)).catch(()=>{});
 texts.forEach((e,i)=>e.addEventListener('input',()=>put('t'+i,e.value)));
