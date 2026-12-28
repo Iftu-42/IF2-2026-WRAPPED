@@ -108,7 +108,7 @@ function move(x,a,b,t,kind){const W=540,H=675,put=(s,l=0,y=0,w=W,h=H)=>x.drawIma
 let shots,tries=0;document.addEventListener('input',()=>shots=null);document.addEventListener('change',()=>shots=null);document.getElementById('mode').addEventListener('click',()=>shots=null);
 const all=()=>S.forEach((_,n)=>draw(n));
 function theme(){c=PAL[dark?'dark':'light'];for(const[k,v]of Object.entries(c))document.body.style.setProperty('--'+k,v);document.getElementById('mode').textContent=dark?'Light mode':'Dark mode'}
-const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 const save=n=>C[n].toBlob(b=>dl(b,`2026-${STYLE}-${n+1}.png`));
 S.forEach(([name,fields,photos],n)=>{const row=document.createElement('section'),form=document.createElement('div'),side=document.createElement('div');row.className='row';form.innerHTML=`<h2>${n+1}. ${name}</h2>`;
  const add=(label,e)=>{const l=document.createElement('label');l.textContent=label;l.append(e);form.append(l)};
@@ -126,12 +126,15 @@ async function makeVideo(t){
  const rec=new MediaRecorder(k.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),parts=[];
  rec.ondataavailable=v=>parts.push(v.data);const done=new Promise(r=>rec.onstop=r);
  const hold=+document.getElementById('sec').value*1000,pick=document.querySelector('[name=tr]:checked').value;
- const play=(ms,paint)=>new Promise(r=>{const start=performance.now(),step=()=>{const p=Math.min(1,(performance.now()-start)/ms);paint(p);p<1?requestAnimationFrame(step):r()};step()});
- rec.start();
+ let away=0,left=0;const clock=()=>(left||performance.now())-away;
+ const vis=()=>{if(document.hidden){left=performance.now();if(rec.state=='recording')rec.pause()}else if(left){away+=performance.now()-left;left=0;if(rec.state=='paused')rec.resume()}};
+ const play=(ms,paint)=>new Promise(r=>{const start=clock(),step=()=>{const p=Math.min(1,(clock()-start)/ms);paint(p);p<1?requestAnimationFrame(step):r()};step()});
+ rec.start();document.addEventListener('visibilitychange',vis);vis();
+ const awake=await navigator.wakeLock?.request('screen').catch(()=>null);
  for(let i=0;i<C.length;i++){t.textContent=`Recording ${i+1}/${C.length}, keep this open`;
   if(i){const kind=pick=='Mix'?['Slide','Fade','Zoom','Wipe','Flip'][(i-1)%5]:pick;await play(500,p=>move(x,C[i-1],C[i],p,kind))}
   await play(hold,()=>x.drawImage(C[i],0,0,540,675))}
- rec.stop();await done;
+ rec.stop();await done;document.removeEventListener('visibilitychange',vis);awake?.release().catch(()=>{});
  const mime=type.split(';')[0];
  return new File(parts,'my-2026.'+(mime.includes('mp4')?'mp4':'webm'),{type:mime})}
 // makes the video once, then reuses it until something changes
