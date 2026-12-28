@@ -24,7 +24,7 @@ const S=[['The cover',[['Your name','Your name'],['Short subtitle','A year of be
 ["A lesson I'll carry",[['What did 2026 teach you?','Start before you feel ready.']],1],
 ['A moment worth keeping',[['Caption','An ordinary day that meant everything']],1],
 ['My people',[['3 people, one per line','Mom\nMy best friend\nMy mentor'],['Thank them','You showed up when I needed you.']],0],
-['My 12 months',[['One word per month','Start\nHope\nRain\nFriends\nWork\nRest\nTrip\nSkill\nChange\nPride\nQuiet\nHome']],12],
+['My 12 months',[['One word per month','Start\nHope\nRain\nFriends\nWork\nRest\nTrip\nSkill\nChange\nPride\nQuiet\nHome']],0],
 ['2027 vision board',[['5 areas, one per line','Health\nCareer\nTravel\nEducation\nFaith']],5],
 ['Thank you, 2026',[['Closing note','You were not easy, but you were mine.']],1]];
 const V=S.map(s=>s[1].map(f=>f[1])),I=S.map(()=>[]),C=[];
@@ -89,7 +89,7 @@ function draw(n){g=C[n].getContext('2d');c=PAL[dark?'dark':'light'];seed=n*97+11
  if(n==4){title('Lesson I','carry.');panel(70,450,940,480,1);txt(v[0],120,510,84,{w:840,n:4,col:on(1)});photo(p[0],330,970,420,290)}
  if(n==5){title('A moment','to keep.');panel(70,440,940,810);photo(p[0],100,470,880,610);txt(v[0],540,1120,44,{al:'center',w:840,n:2,head:0})}
  if(n==6){title('My','people.');L.slice(0,3).forEach((s,i)=>{const y=440+i*190;panel(70,y,940,165);oval(160,y+82,50,50,0,c.a);txt(s.charAt(0),160,y+55,48,{al:'center',col:c.on});txt(s,250,y+55,58,{w:720})});panel(70,1030,940,220,1);txt(v[1],540,1085,44,{al:'center',w:860,n:3,col:on(1),head:0})}
- if(n==7){title('My 12','months.');'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').forEach((m,i)=>{const x=70+i%3*318,y=430+(i/3|0)*208;panel(x,y,304,196);photo(p[i],x+12,y+12,280,128);txt(m,x+16,y+154,26,{col:c.muted});txt(L[i]||'',x+288,y+154,28,{al:'right',w:200})})}
+ if(n==7){title('My 12','months.');'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').forEach((m,i)=>{const x=70+i%3*318,y=430+(i/3|0)*208;panel(x,y,304,196);txt(m,x+152,y+38,28,{al:'center',col:c.muted});txt(L[i]||'',x+152,y+96,52,{al:'center',w:270,head:1})})}
  if(n==8){title('2027','vision.');[[70,430,560,330],[650,430,360,330],[70,780,360,230],[450,780,560,230],[70,1030,940,230]].forEach(([x,y,w,h],i)=>{photo(p[i],x,y,w,h);if(L[i]){panel(x+14,y+h-72,Math.min(w-28,300),58,1);txt(L[i],x+32,y+h-59,30,{w:260,col:on(1)})}})}
  if(n==9){title('Thank you,','2026.');photo(p[0],240,440,600,540);panel(70,1020,940,230);txt(v[0],540,1070,50,{al:'center',w:860,n:3})}
  if(STYLE=='robot')robot(910,250);
