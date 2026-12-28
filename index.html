@@ -15,7 +15,7 @@ dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);paddi
 <body><div class="w"><header><b class="logo">IF2</b><button id="mode"></button></header>
 <main><div class="hero"><div><h1>Your 2026,<br><span>your story.</span></h1><p class="lead">Turn your wins, lessons, people and dreams into 10 slides worth sharing. Your photos stay on your device.</p><a class="go" href="#styles">Choose a style</a></div><div class="fan" id="fan" aria-hidden="true"></div></div>
 <h2 id="styles">Choose your style</h2><div class="grid" id="grid"></div>
-<h2>How it works</h2><ol><li>Pick a style.</li><li>Write your story and add your photos.</li><li>Save your slides or a slideshow GIF.</li></ol></main>
+<h2>How it works</h2><ol><li>Pick a style.</li><li>Write your story and add your photos.</li><li>Save your slides or a slideshow video.</li></ol></main>
 <footer><span>Crafted by IF2-CH</span><span>
 <a class="ic" style="background:#0A66C2" href="https://www.linkedin.com/in/iftu-chala-14b013318" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4z"/></svg></a>
 <a class="ic" style="background:#229ED9" href="https://t.me/IF2PARLOR" target="_blank" rel="noopener" aria-label="Telegram channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.25 1.1-.9 1.36-1.83.85l-5.03-3.7-2.43 2.33c-.27.27-.5.5-1.01.5l.36-5.12 9.32-8.42c.4-.36-.09-.56-.63-.2L5.83 13.29.87 11.74c-1.08-.34-1.1-1.08.22-1.6L20.5 2.66c.9-.33 1.68.22 1.4 1.64z"/></svg></a></span></footer></div>
@@ -27,4 +27,4 @@ const paint=(e,k)=>{const i=m=='dark'?2:0;e.style.background=A[k][i];e.style.col
 function render(){root.classList.toggle('dark',m=='dark');mode.textContent=m=='dark'?'Light mode':'Dark mode';grid.innerHTML='';fan.innerHTML=['sakura','swiss','glass'].map(k=>`<img src="${D[k][m][0]}" alt="">`).join('');
  S.forEach(([k,n,t])=>{const a=document.createElement('article');a.innerHTML=`<button class="peek" aria-label="Preview ${n}"><img src="${D[k][m][0]}" alt="${n} sample slide"></button><div class="info"><h3>${n}</h3><p>${t}</p><a class="go" href="${k}.html#${m}">Use this style</a><button>Preview</button></div>`;
   paint(a.querySelector('.go'),k);a.querySelectorAll('button').forEach(b=>b.onclick=()=>{shots.innerHTML=D[k][m].map(u=>`<img src="${u}" alt="${n} sample slide">`).join('');use.href=`${k}.html#${m}`;paint(use,k);dlg.showModal()});grid.append(a)})}
-mode.onclick=()=>{m=m=='dark'?'light':'dark';render()};render();</script></body></html>
+mode.onclick=()=>{m=m=='dark'?'light':'dark';render()};render();</script><script src="stats.js"></script></body></html>
